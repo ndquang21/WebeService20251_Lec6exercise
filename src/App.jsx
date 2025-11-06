@@ -28,9 +28,9 @@ export default function App() {
         <SearchForm onChangeValue={setKeyword} />
       </div>
 
-      <button className="btn-add" onClick={() => setOpen(true)}>
-        Thêm người dùng
-      </button>
+      <div className="btn-add" onClick={() => setOpen(true)}>
+        <AddUser onAdd={handleAddUser} />
+      </div>
 
       <ResultTable
         keyword={kw}

@@ -61,13 +61,14 @@ body {
 .btn-add {
   background: #35b878; /* xanh mint */
   color: white;
-  padding: 10px 18px;
   border-radius: 10px;
   font-size: 15px;
   border: none;
   cursor: pointer;
-  margin-bottom: 20px;
+  padding: 10px;
   transition: 0.2s;
+  width: fit-content;
+  height: fit-content;
 }
 
 .btn-add:hover {
@@ -76,50 +77,66 @@ body {
 
 /* ========== TABLE ========== */
 .table-container {
-  margin-top: 10px;
+  margin-top: 20px;
 }
 
 .user-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: white;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.09);
 }
 
 /* Header */
 .user-table thead tr {
   background-color: #3a74d8;
   color: white;
+  text-transform: uppercase;
 }
 
 .user-table th {
-  padding: 12px;
-  text-align: left;
-  font-size: 15px;
-}
-
-/* Body */
-.user-table td {
-  padding: 11px;
+  padding: 12px 14px;
   font-size: 14px;
-  border-bottom: 1px solid #eee;
+  font-weight: 600;
 }
 
+/* Body rows */
+.user-table td {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+/* Hover */
 .user-table tbody tr:hover {
-  background: #f0f5ff;
+  background: #f2f6ff;
 }
 
+/* Căn giữa ID */
 .user-table td:first-child {
   text-align: center;
-  width: 60px;
+  width: 55px;
 }
 
-.user-table td:last-child,
-.user-table td:nth-last-child(2) {
+/* Center action columns */
+.user-table td:nth-last-child(2),
+.user-table td:last-child {
   text-align: center;
+  width: 90px;
 }
+
+/* Row border radius */
+.user-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+
+.user-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
 
 /* ========== ACTION BUTTONS ========== */
 .btn-edit {

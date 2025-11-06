@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import "../style.css";
 
 export default function ResultTable({ keyword, user, onAdded, onDelete }) {
   const [data, setData] = useState([]);
   const [editingUser, setEditingUser] = useState(null);
 
-  // ✅ 1. Lấy dữ liệu từ API
+  // ✅ Lấy dữ liệu từ API
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/users")
       .then((res) => res.json())
@@ -12,6 +13,7 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
       .catch((err) => console.error(err));
   }, []);
 
+  // ✅ Thêm user mới
   useEffect(() => {
     if (user && !user.delete) {
       setData((prev) => [...prev, user]);
@@ -19,6 +21,7 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
     }
   }, [user]);
 
+  // ✅ Xóa user
   useEffect(() => {
     if (user && user.delete) {
       setData((prev) => prev.filter((item) => item.id !== user.id));
@@ -26,6 +29,7 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
     }
   }, [user]);
 
+  // ✅ Lọc theo keyword
   const filtered = data.filter((item) => {
     if (!keyword) return true;
     return (
@@ -34,6 +38,7 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
     );
   });
 
+  // ✅ Lưu chỉnh sửa
   const handleSave = (updatedUser) => {
     setData((prev) =>
       prev.map((item) => (item.id === updatedUser.id ? updatedUser : item))
@@ -42,8 +47,8 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
   };
 
   return (
-    <div>
-      <table border="1" cellPadding="8" style={{ borderCollapse: "collapse" }}>
+    <div className="table-container">
+      <table className="user-table">
         <thead>
           <tr>
             <th>ID</th>
@@ -87,10 +92,18 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
                 </td>
 
                 <td>
-                  <button onClick={() => handleSave(editingUser)}>Save</button>
+                  <button
+                    className="btn-edit"
+                    onClick={() => handleSave(editingUser)}
+                  >
+                    Save
+                  </button>
                 </td>
+
                 <td>
-                  <button onClick={() => onDelete(u.id)}>Delete</button>
+                  <button className="btn-delete" onClick={() => onDelete(u.id)}>
+                    Delete
+                  </button>
                 </td>
               </tr>
             ) : (
@@ -100,11 +113,18 @@ export default function ResultTable({ keyword, user, onAdded, onDelete }) {
                 <td>{u.username}</td>
 
                 <td>
-                  <button onClick={() => setEditingUser(u)}>Edit</button>
+                  <button
+                    className="btn-edit"
+                    onClick={() => setEditingUser(u)}
+                  >
+                    Edit
+                  </button>
                 </td>
 
                 <td>
-                  <button onClick={() => onDelete(u.id)}>Delete</button>
+                  <button className="btn-delete" onClick={() => onDelete(u.id)}>
+                    Delete
+                  </button>
                 </td>
               </tr>
             )

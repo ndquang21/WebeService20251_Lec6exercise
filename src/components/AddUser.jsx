@@ -1,6 +1,4 @@
 import { useState } from "react";
-import "../style.css";
-
 export default function AddUser({ onAdd }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -19,11 +17,10 @@ export default function AddUser({ onAdd }) {
   };
 
   return (
-    <div>
+    <>
       <button className="btn-add" onClick={() => setOpen(true)}>
         Thêm người dùng
       </button>
-
       {open && (
         <div className="modal-overlay">
           <div className="modal-content">
@@ -52,6 +49,6 @@ export default function AddUser({ onAdd }) {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
