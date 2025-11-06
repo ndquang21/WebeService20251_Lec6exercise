@@ -1,0 +1,239 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== BODY + CENTER PAGE ========== */
+body {
+  font-family: "Arial", sans-serif;
+  background: #e7ecf3; /* màu nền nhẹ */
+  color: #333;
+  min-height: 100vh;
+
+  /* căn giữa toàn trang */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;  
+  padding-top: 40px;
+}
+
+/* ========== PAGE WRAPPER ========== */
+.page-container {
+  width: 900px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  border: 1px solid #dfe3ea;
+}
+
+/* ========== TITLE ========== */
+.page-title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 24px;
+  color: #3a74d8; /* xanh pastel */
+  font-weight: 600;
+}
+
+/* ========== SEARCH FIELD ========== */
+.search-box {
+  margin-bottom: 16px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccd6e3;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.search-box input:focus {
+  border-color: #3a74d8;
+  box-shadow: 0 0 0 2px rgba(58,116,216,0.25);
+}
+
+/* ========== ADD BUTTON ========== */
+.btn-add {
+  background: #35b878; /* xanh mint */
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+.btn-add:hover {
+  background: #2fa56b;
+}
+
+/* ========== TABLE ========== */
+.table-container {
+  margin-top: 10px;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.user-table thead tr {
+  background-color: #3a74d8;
+  color: white;
+}
+
+.user-table th {
+  padding: 12px;
+  text-align: left;
+  font-size: 15px;
+}
+
+/* Body */
+.user-table td {
+  padding: 11px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.user-table tbody tr:hover {
+  background: #f0f5ff;
+}
+
+.user-table td:first-child {
+  text-align: center;
+  width: 60px;
+}
+
+.user-table td:last-child,
+.user-table td:nth-last-child(2) {
+  text-align: center;
+}
+
+/* ========== ACTION BUTTONS ========== */
+.btn-edit {
+  background: #ffca57;
+  color: black;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.btn-edit:hover {
+  background: #efb845;
+}
+
+.btn-delete {
+  background: #e15258;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #cf474d;
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  width: 340px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content h3 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 20px;
+  color: #3a74d8;
+  font-weight: 600;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.modal-content input:focus {
+  border-color: #3a74d8;
+  box-shadow: 0 0 0 2px rgba(58,116,216,0.25);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: #3a74d8;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #325fb5;
+}
+
+.btn-secondary {
+  background: #888;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: #6f6f6f;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
